@@ -52,10 +52,11 @@ export const LoginPage = () => {
     }
   };
 
-  const handleQuickLogin = async (role: 'salesman' | 'warehouse' | 'admin') => {
+  const handleQuickLogin = async (role: 'salesman' | 'warehouse' | 'admin' | 'app') => {
     let username = '';
     if (role === 'salesman') username = 'salesman';
     else if (role === 'warehouse') username = 'warehouse';
+    else if (role === 'app') username = 'app';
     else username = 'admin';
 
     const password = 'password123';
@@ -69,6 +70,7 @@ export const LoginPage = () => {
       
       if (role === 'admin') navigate('/admin');
       else if (role === 'warehouse') navigate('/keeper');
+      else if (role === 'app') navigate('/app');
       else navigate('/dashboard');
 
     } catch (error: any) {
@@ -205,6 +207,21 @@ export const LoginPage = () => {
                 <div className="text-right">
                   <h3 className="font-bold text-white text-sm">أمين مخزن</h3>
                   <p className="text-[10px] text-white/60 uppercase">Warehouse Account</p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleQuickLogin('app')}
+                disabled={isLoading}
+                className="w-full flex items-center gap-4 p-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/10 transition-all group disabled:opacity-50"
+              >
+                <div className="w-10 h-10 rounded-xl bg-green-500/50 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <ShoppingCart className="w-5 h-5 text-white" />
+                </div>
+                <div className="text-right">
+                  <h3 className="font-bold text-white text-sm">تطبيق المسوق</h3>
+                  <p className="text-[10px] text-white/60 uppercase">Mobile App</p>
                 </div>
               </button>
             </div>

@@ -34,6 +34,20 @@ import { KeeperSalesReturnsPage } from "@/features/keeper/components/SalesReturn
 import { KeeperSalesDocsPage } from "@/features/keeper/components/SalesDocsPage";
 import { KeeperSettingsPage } from "@/features/keeper/components/SettingsPage";
 
+// App Feature Imports
+import { AppDashboard } from "@/features/app/components/Dashboard";
+import { AppWarehousePage } from "@/features/app/components/WarehousePage";
+import { AppStoresPage } from "@/features/app/components/StoresPage";
+import { AppNewOrderPage } from "@/features/app/components/NewOrderPage";
+import { AppReturnsPage } from "@/features/app/components/ReturnsPage";
+import { AppOperationsPage } from "@/features/app/components/OperationsPage";
+import { AppSettingsPage } from "@/features/app/components/SettingsPage";
+import { AppRequestGoodsPage } from "@/features/app/components/RequestGoodsPage";
+import { AppReturnToWarehousePage } from "@/features/app/components/ReturnToWarehousePage";
+import { AppPaymentReceiptPage } from "@/features/app/components/PaymentReceiptPage";
+import { AppWithdrawalPage } from "@/features/app/components/WithdrawalPage";
+import { AppStoreReturnPage } from "@/features/app/components/StoreReturnPage";
+
 import { ThemeProvider } from "@/components/theme-provider";
 
 const queryClient = new QueryClient();
@@ -47,6 +61,7 @@ const App = () => {
       case 'admin': return "/admin";
       case 'keeper': return "/keeper";
       case 'marketer': return "/dashboard";
+      case 'app': return "/app";
       default: return "/";
     }
   };
@@ -120,6 +135,29 @@ const App = () => {
                 <Route path="stores/returns" element={<ReturnsPage />} />
                 <Route path="operations" element={<OperationsPage />} />
                 <Route path="settings" element={<SettingsPage />} />
+              </Route>
+
+              {/* App Routes - Mobile-First Design */}
+              <Route
+                path="/app"
+                element={
+                  <ProtectedRoute allowedRoles={['app']}>
+                    <AppLayout />
+                  </ProtectedRoute>
+                }
+              >
+                <Route index element={<AppDashboard />} />
+                <Route path="warehouse" element={<AppWarehousePage />} />
+                <Route path="warehouse/request-goods" element={<AppRequestGoodsPage />} />
+                <Route path="warehouse/return-to-warehouse" element={<AppReturnToWarehousePage />} />
+                <Route path="stores" element={<AppStoresPage />} />
+                <Route path="stores/new-order" element={<AppNewOrderPage />} />
+                <Route path="stores/returns" element={<AppReturnsPage />} />
+                <Route path="stores/store-return" element={<AppStoreReturnPage />} />
+                <Route path="stores/payment-receipt" element={<AppPaymentReceiptPage />} />
+                <Route path="operations" element={<AppOperationsPage />} />
+                <Route path="withdrawal" element={<AppWithdrawalPage />} />
+                <Route path="settings" element={<AppSettingsPage />} />
               </Route>
 
               <Route path="/unauthorized" element={<div className="flex items-center justify-center h-screen">Unauthorized Access</div>} />

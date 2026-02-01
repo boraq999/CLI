@@ -61,6 +61,13 @@ const navItems: Record<UserRole, NavigationItem[]> = {
         { name: 'عملياتي', href: '/dashboard/operations', icon: History },
         { name: 'الإعدادات', href: '/dashboard/settings', icon: Settings },
     ],
+    app: [
+        { name: 'الرئيسية', href: '/app', icon: Home },
+        { name: 'مخزني', href: '/app/warehouse', icon: Package },
+        { name: 'المتاجر', href: '/app/stores', icon: Store },
+        { name: 'عملياتي', href: '/app/operations', icon: History },
+        { name: 'الإعدادات', href: '/app/settings', icon: Settings },
+    ],
 };
 
 export const AppLayout = () => {
@@ -126,7 +133,11 @@ export const AppLayout = () => {
 
                         <div className="flex items-center gap-4">
                             <div className="text-right hidden sm:block">
-                                <p className="text-xs text-muted-foreground">{user?.role === 'admin' ? 'مدير' : user?.role === 'keeper' ? 'أمين مخزن' : 'مسوق'}</p>
+                                <p className="text-xs text-muted-foreground">
+                                    {user?.role === 'admin' ? 'مدير' : 
+                                     user?.role === 'keeper' ? 'أمين مخزن' : 
+                                     user?.role === 'app' ? 'تطبيق المسوق' : 'مسوق'}
+                                </p>
                                 <p className="text-sm font-bold">{user?.name}</p>
                             </div>
 

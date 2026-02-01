@@ -24,6 +24,13 @@ const mockUsers: Record<UserRole, User> = {
     name: 'المسوق الميداني',
     role: 'marketer',
   },
+  app: {
+    id: 'app-1',
+    username: 'app',
+    email: 'app@taqnia.com',
+    name: 'تطبيق المسوق',
+    role: 'app',
+  },
 };
 
 export const useAuthStore = create<AuthState>()(
@@ -42,6 +49,7 @@ export const useAuthStore = create<AuthState>()(
         if (username.toLowerCase().includes('admin')) role = 'admin';
         else if (username.toLowerCase().includes('warehouse') || username.toLowerCase().includes('keeper')) role = 'keeper';
         else if (username.toLowerCase().includes('salesman') || username.toLowerCase().includes('marketer')) role = 'marketer';
+        else if (username.toLowerCase().includes('app')) role = 'app';
 
         if (role && password.length >= 6) {
           const user = mockUsers[role];
